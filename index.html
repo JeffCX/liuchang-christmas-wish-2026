@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#071512" />
+  <meta name="description" content="一棵会回应你的圣诞树，藏着送给刘畅的生日惊喜。" />
+  <title>刘畅的圣诞奇遇 · A little magic for you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell" id="top">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="ambient ambient-a" aria-hidden="true"></div>
+    <div class="ambient ambient-b" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="回到页面顶部"><span class="brand-mark">✳</span><span>NOËL<span class="brand-dot">.</span></span></a>
+      <span class="header-note">A CHRISTMAS STORY · 2026</span>
+      <a class="header-link" href="#wish">拆开这份心意 <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> FOR SOMEONE SPECIAL <span class="eyebrow-line"></span></div>
+          <p class="script-line">It's the most wonderful time...</p>
+          <h1 id="hero-title">把星光<span class="comma">，</span><br />挂满今晚<span class="period">。</span></h1>
+          <p class="hero-description">据说，最闪亮的圣诞树，会把愿望悄悄送给最特别的人。试着碰一碰它，看看今晚为你藏了什么。</p>
+          <div class="hero-actions">
+            <button class="button button-primary" id="openGift">开启惊喜 <span aria-hidden="true">↗</span></button>
+            <button class="button button-ghost" id="shakeTree"><span aria-hidden="true">✧</span> 摇落星光</button>
+          </div>
+          <div class="mini-rule"><span class="mini-spark">✦</span><span>往下滑，故事还没结束</span><span class="mini-arrow">↓</span></div>
+        </div>
+
+        <div class="tree-scene" id="treeScene" role="img" aria-label="闪亮的互动圣诞树，点击树上的彩灯可以点亮星光">
+          <div class="scene-halo" aria-hidden="true"></div>
+          <div class="orbit orbit-one" aria-hidden="true"></div>
+          <div class="orbit orbit-two" aria-hidden="true"></div>
+          <canvas id="treeCanvas" aria-hidden="true"></canvas>
+          <div class="ground-line" aria-hidden="true"></div>
+          <div class="scene-caption"><span class="caption-icon">✦</span> TOUCH THE MAGIC <span class="caption-icon">✦</span></div>
+        </div>
+
+        <div class="hero-aside">
+          <div class="aside-top"><span class="aside-star">✺</span><span>冬 日 限 定</span></div>
+          <div class="aside-line"></div>
+          <p class="aside-index">01 / 03</p>
+          <h2>一颗树，<br />一整个宇宙。</h2>
+          <p class="aside-description">指尖划过树梢，让它随着你旋转。点亮彩灯，收集属于你的星光。</p>
+          <div class="progress-wrap"><span>已点亮的星光</span><strong id="starCount">0 <em>/ 5</em></strong></div>
+          <div class="progress-track"><span id="progressFill"></span></div>
+          <button class="text-button" id="lightSwitch"><span class="switch-icon" aria-hidden="true">◌</span> 切换灯光模式 <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="story-strip" aria-label="圣诞寄语">
+        <span class="strip-ornament">✴</span><p>May your days be <em>merry & bright</em></p><span class="strip-ornament">✴</span>
+      </section>
+
+      <section class="wish-section" id="wish" aria-labelledby="wish-title">
+        <div class="wish-card">
+          <div class="wish-glow" aria-hidden="true"></div>
+          <div class="wish-kicker"><span>✦</span> THE MOST BEAUTIFUL WISH <span>✦</span></div>
+          <p class="wish-overline">写给今夜的主角</p>
+          <h2 id="wish-title">愿你的每一天<br />都像此刻一样闪闪发光</h2>
+          <p class="wish-body">愿所有温柔与惊喜，都准时奔向你。<br />愿新的岁月里，所爱皆在身旁，所想皆能抵达。</p>
+          <div class="wish-divider"><span>✳</span></div>
+          <button class="button button-wish" id="revealWish">打开最后一份礼物 <span aria-hidden="true">✦</span></button>
+          <p class="wish-footnote">A LITTLE MAGIC, JUST FOR YOU</p>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>MADE WITH ALL THE STARS IN THE SKY</span><span>CHRISTMAS 2026 · 刘畅</span></footer>
+  </div>
+
+  <div class="finale" id="finale" role="dialog" aria-modal="true" aria-labelledby="finaleTitle" aria-hidden="true">
+    <button class="finale-close" id="closeFinale" aria-label="关闭祝福">×</button>
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+    <div class="finale-content">
+      <span class="finale-constellation">✦ &nbsp; ✧ &nbsp; ✦</span>
+      <p class="finale-eyebrow">MERRY CHRISTMAS & HAPPY BIRTHDAY</p>
+      <p class="finale-prelude">所有的星星，今晚都为你亮起</p>
+      <h2 id="finaleTitle">刘畅<span>生日快乐</span></h2>
+      <p class="finale-message">愿你永远有热爱，有期待，有闪闪发光的未来。</p>
+      <button class="finale-again" id="againButton">再看一次星光 <span aria-hidden="true">↺</span></button>
+    </div>
+  </div>
+</body>
+</html>
